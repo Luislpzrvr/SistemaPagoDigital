@@ -1,0 +1,76 @@
+﻿@model IEnumerable<SistemaPagoDigital.Models.Movimiento>
+
+@{
+    ViewData["Title"] = "Movimientos";
+}
+
+<div class="container">
+
+    <h2 class="mb-4">Historial de Movimientos</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No existen movimientos registrados.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                    <th>Saldo Resultante</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var movimiento in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @movimiento.Fecha.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            @if (movimiento.Tipo == SistemaPagoDigital.Models.TipoMovimiento.Credito)
+                            {
+                                <span class="badge bg-success">
+                                    Crédito
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Débito
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            ₡ @movimiento.Monto.ToString("N2")
+                        </td>
+
+                        <td>
+                            ₡ @movimiento.SaldoResultante.ToString("N2")
+                        </td>
+
+                        <td>
+                            @movimiento.Descripcion
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    }
+
+</div>

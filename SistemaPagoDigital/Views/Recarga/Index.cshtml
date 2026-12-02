@@ -1,0 +1,56 @@
+﻿@model IEnumerable<SistemaPagoDigital.Models.Recarga>
+
+@{
+    ViewData["Title"] = "Recargas";
+}
+
+<h2>Historial de Recargas</h2>
+
+<p>
+    <a asp-action="Crear"
+       class="btn btn-success">
+        Nueva Recarga
+    </a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No existen recargas registradas.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Monto</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        @foreach (var recarga in Model)
+        {
+            <tr>
+                <td>
+                    @recarga.Fecha.ToString("dd/MM/yyyy HH:mm")
+                </td>
+
+                <td>
+                    ₡ @recarga.Monto.ToString("N2")
+                </td>
+
+                <td>
+                    @recarga.Estado
+                </td>
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+}

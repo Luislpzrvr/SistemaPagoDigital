@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Nueva Recarga";
+}
+
+<h2>Nueva Recarga</h2>
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Monto a Recargar
+        </label>
+
+        <input type="number"
+               step="0.01"
+               min="1"
+               name="monto"
+               class="form-control"
+               required />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Recargar
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

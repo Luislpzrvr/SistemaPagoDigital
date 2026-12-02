@@ -1,0 +1,45 @@
+﻿@model SistemaPagoDigital.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Mi Cuenta";
+}
+
+<div class="container">
+
+    <h2 class="mb-4">Mi Cuenta</h2>
+
+    <div class="card">
+
+        <div class="card-header bg-primary text-white">
+            Información de la Cuenta
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <strong>Nombre:</strong>
+                @Model.Usuario.NombreCompleto
+            </div>
+
+            <div class="mb-3">
+                <strong>Correo:</strong>
+                @Model.Usuario.Email
+            </div>
+
+            <div class="mb-3">
+                <strong>Saldo Actual:</strong>
+                <span class="text-success fw-bold">
+                    ₡ @Model.Saldo.ToString("N2")
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <strong>Última Actualización:</strong>
+                @Model.FechaUltimaActualizacion.ToString("dd/MM/yyyy HH:mm")
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

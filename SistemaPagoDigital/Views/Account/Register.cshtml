@@ -1,0 +1,85 @@
+﻿@model SistemaPagoDigital.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<div asp-validation-summary="All"
+     class="text-danger"></div>
+
+<h2>Registro de Usuario</h2>
+
+<form asp-action="Register"
+      method="post">
+
+    <div class="mb-3">
+        <label asp-for="NombreCompleto"></label>
+        <input asp-for="NombreCompleto"
+               class="form-control" />
+        <span asp-validation-for="NombreCompleto"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email"></label>
+        <input asp-for="Email"
+               class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password"></label>
+        <input asp-for="Password"
+               class="form-control" />
+        <span asp-validation-for="Password"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword"
+               class="form-control" />
+        <span asp-validation-for="ConfirmPassword"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rol"></label>
+
+        <select asp-for="Rol"
+                class="form-select">
+
+            <option value="">
+                Seleccione un rol
+            </option>
+
+            <option value="Cliente">
+                Cliente
+            </option>
+
+            <option value="Conductor">
+                Conductor
+            </option>
+
+        </select>
+
+        <span asp-validation-for="Rol"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Registrarse
+    </button>
+
+</form>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial"
+        );
+    }
+}

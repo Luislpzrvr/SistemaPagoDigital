@@ -1,0 +1,69 @@
+﻿@model IEnumerable<SistemaPagoDigital.Models.Pago>
+
+@{
+    ViewData["Title"] = "Mis Pagos";
+}
+
+<h2>Mis Pagos</h2>
+
+<p>
+    <a asp-action="Pagar"
+       class="btn btn-primary">
+        Realizar Pago
+    </a>
+</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No existen pagos registrados.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID Pago</th>
+                <th>ID Cobro</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        @foreach (var pago in Model)
+        {
+            <tr>
+
+                <td>@pago.Id</td>
+
+                <td>@pago.CobroId</td>
+
+                <td>
+                    ₡ @pago.Monto.ToString("N2")
+                </td>
+
+                <td>
+                    @pago.FechaPago
+                        .ToString("dd/MM/yyyy HH:mm")
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+}

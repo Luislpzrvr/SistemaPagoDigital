@@ -1,0 +1,135 @@
+﻿@model SistemaPagoDigital.ViewModels.ReporteViewModel
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<h2>Reportes del Conductor</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-warning">
+            <div class="card-body">
+                <h5>Pendientes</h5>
+                <h2>@Model.Pendientes</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Pagados</h5>
+                <h2>@Model.Pagados</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Validados</h5>
+                <h2>@Model.Validados</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5>Expirados</h5>
+                <h2>@Model.Expirados</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Hoy</h5>
+                <h4>₡ @Model.IngresosHoy.ToString("N2")</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Semana</h5>
+                <h4>₡ @Model.IngresosSemana.ToString("N2")</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Mes</h5>
+                <h4>₡ @Model.IngresosMes.ToString("N2")</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Total</h5>
+                <h4>₡ @Model.IngresosTotales.ToString("N2")</h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h3>Pagos Recibidos</h3>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Pago</th>
+            <th>Cobro</th>
+            <th>Cliente</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Validado</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    @foreach (var pago in Model.Pagos)
+    {
+        <tr>
+
+            <td>@pago.PagoId</td>
+
+            <td>@pago.CobroId</td>
+
+            <td>@pago.ClienteEmail</td>
+
+            <td>
+                ₡ @pago.Monto.ToString("N2")
+            </td>
+
+            <td>
+                @pago.FechaPago
+            </td>
+
+            <td>
+                @(pago.Validado ? "Sí" : "No")
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>

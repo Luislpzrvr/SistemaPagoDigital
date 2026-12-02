@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Nuevo Cobro";
+}
+
+<h2>Nuevo Cobro</h2>
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Monto
+        </label>
+
+        <input type="number"
+               step="0.01"
+               min="1"
+               name="monto"
+               class="form-control"
+               required />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Descripción
+        </label>
+
+        <input type="text"
+               name="descripcion"
+               class="form-control"
+               required />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Crear Cobro
+    </button>
+
+</form>

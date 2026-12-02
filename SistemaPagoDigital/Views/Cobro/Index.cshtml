@@ -1,0 +1,137 @@
+﻿@model IEnumerable<SistemaPagoDigital.Models.Cobro>
+
+@{
+    ViewData["Title"] = "Cobros";
+}
+
+<h2>Mis Cobros</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<p>
+    <a asp-action="Crear"
+       class="btn btn-success">
+        Nuevo Cobro
+    </a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No existen cobros registrados.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Monto</th>
+                <th>Descripción</th>
+                <th>Código</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        @foreach (var cobro in Model)
+        {
+            <tr>
+
+                <td>
+                    @cobro.Id
+                </td>
+
+                <td>
+                    ₡ @cobro.Monto.ToString("N2")
+                </td>
+
+                <td>
+                    @cobro.Descripcion
+                </td>
+
+                <td>
+                    <strong>
+                        @cobro.CodigoVerificacion
+                    </strong>
+                </td>
+
+                <td>
+
+                    @if (cobro.Estado == "Pendiente")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Pendiente
+                        </span>
+                    }
+                    else if (cobro.Estado == "Pagado")
+                    {
+                        <span class="badge bg-primary">
+                            Pagado
+                        </span>
+                    }
+                    else if (cobro.Estado == "Validado")
+                    {
+                        <span class="badge bg-success">
+                            Validado
+                        </span>
+                    }
+                    else if (cobro.Estado == "Expirado")
+                    {
+                        <span class="badge bg-danger">
+                            Expirado
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+                    @cobro.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
+                </td>
+
+                <td>
+
+                    @if (cobro.Estado == "Pagado")
+                    {
+                        <form asp-action="Validar"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@cobro.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Validar
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+}
