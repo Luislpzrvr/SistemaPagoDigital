@@ -1,6 +1,141 @@
-﻿namespace SistemaPagoDigital.Views.Dashboard
-{
-    public class Conductor
-    {
-    }
+﻿@model SistemaPagoDigital.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard Conductor";
 }
+
+<h2 class="mb-4">Dashboard Conductor</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card bg-warning">
+
+            <div class="card-body">
+
+                <h5>Pendientes</h5>
+
+                <h2>
+                    @Model.CobrosPendientes
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-primary text-white">
+
+            <div class="card-body">
+
+                <h5>Pagados</h5>
+
+                <h2>
+                    @Model.CobrosPagados
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-success text-white">
+
+            <div class="card-body">
+
+                <h5>Validados</h5>
+
+                <h2>
+                    @Model.CobrosValidados
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card bg-dark text-white">
+
+            <div class="card-body">
+
+                <h5>Ingresos Totales</h5>
+
+                <h4>
+                    ₡ @Model.IngresosTotales.ToString("N2")
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mb-4">
+
+    <a asp-controller="Cobro"
+       asp-action="Crear"
+       class="btn btn-success">
+        Nuevo Cobro
+    </a>
+
+    <a asp-controller="Reporte"
+       asp-action="Index"
+       class="btn btn-primary">
+        Reportes
+    </a>
+
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+
+        Resumen General
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            Cobros Pendientes:
+            <strong>
+                @Model.CobrosPendientes
+            </strong>
+        </p>
+
+        <p>
+            Cobros Pagados:
+            <strong>
+                @Model.CobrosPagados
+            </strong>
+        </p>
+
+        <p>
+            Cobros Validados:
+            <strong>
+                @Model.CobrosValidados
+            </strong>
+        </p>
+
+        <p>
+            Ingresos Totales:
+            <strong>
+                ₡ @Model.IngresosTotales.ToString("N2")
+            </strong>
+        </p>
+
+    </div>
+
+</div>

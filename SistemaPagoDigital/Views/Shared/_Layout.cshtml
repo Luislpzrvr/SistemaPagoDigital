@@ -68,6 +68,14 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark"
+                                   asp-controller="Dashboard"
+                                   asp-action="Cliente">
+                                    Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
                                    asp-controller="Cuenta"
                                    asp-action="Index">
                                     Mi Cuenta
@@ -103,6 +111,14 @@
                              User.Identity.IsAuthenticated &&
                              User.IsInRole("Conductor"))
                         {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="Dashboard"
+                                   asp-action="Conductor">
+                                    Dashboard
+                                </a>
+                            </li>
+
                             <li class="nav-item">
                                 <a class="nav-link text-dark"
                                    asp-controller="Cobro"

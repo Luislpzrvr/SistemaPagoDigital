@@ -1,6 +1,179 @@
-﻿namespace SistemaPagoDigital.Views.Dashboard
-{
-    public class Cliente
-    {
-    }
+﻿@model SistemaPagoDigital.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard Cliente";
 }
+
+<h2 class="mb-4">Dashboard Cliente</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card text-white bg-success">
+
+            <div class="card-body">
+
+                <h5>Saldo Actual</h5>
+
+                <h2>
+                    ₡ @Model.SaldoActual.ToString("N2")
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-info text-white">
+
+            <div class="card-body">
+
+                <h5>Total Recargado</h5>
+
+                <h2>
+                    ₡ @Model.TotalRecargas.ToString("N2")
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card bg-primary text-white">
+
+            <div class="card-body">
+
+                <h5>Total Pagado</h5>
+
+                <h2>
+                    ₡ @Model.TotalPagos.ToString("N2")
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mb-4">
+
+    <a asp-controller="Recarga"
+       asp-action="Crear"
+       class="btn btn-success">
+        Recargar Saldo
+    </a>
+
+    <a asp-controller="Pago"
+       asp-action="Pagar"
+       class="btn btn-primary">
+        Pagar Código
+    </a>
+
+    <a asp-controller="Movimiento"
+       asp-action="Index"
+       class="btn btn-secondary">
+        Ver Movimientos
+    </a>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <h4>Últimos Movimientos</h4>
+
+        <table class="table table-striped">
+
+            <thead>
+
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var movimiento in Model.Movimientos)
+                {
+                    <tr>
+
+                        <td>
+                            @movimiento.Fecha
+                            .ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            @movimiento.Tipo
+                        </td>
+
+                        <td>
+                            ₡ @movimiento.Monto.ToString("N2")
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h4>Últimos Pagos</h4>
+
+        <table class="table table-striped">
+
+            <thead>
+
+                <tr>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Descripción</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var pago in Model.Pagos)
+                {
+                    <tr>
+
+                        <td>
+                            @pago.Fecha
+                            .ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            ₡ @pago.Monto.ToString("N2")
+                        </td>
+
+                        <td>
+                            @pago.Descripcion
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
