@@ -1,6 +1,90 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Acerca del Sistema";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="container">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4">Sistema de Pago Digital</h1>
+        <p class="lead">
+            Proyecto académico basado en pagos mediante códigos de verificación.
+        </p>
+    </div>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+            Información General
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                Esta plataforma permite realizar pagos digitales utilizando
+                códigos de verificación únicos generados por conductores y
+                validados por clientes.
+            </p>
+
+            <p>
+                El sistema fue desarrollado en ASP.NET Core MVC utilizando
+                Entity Framework Core y SQL Server.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card border-success mb-4">
+
+                <div class="card-header bg-success text-white">
+                    Funcionalidades para Clientes
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+                        <li>Registro e inicio de sesión.</li>
+                        <li>Recarga de saldo ficticio.</li>
+                        <li>Consulta de saldo.</li>
+                        <li>Historial de movimientos.</li>
+                        <li>Pago mediante código de verificación.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card border-primary mb-4">
+
+                <div class="card-header bg-primary text-white">
+                    Funcionalidades para Conductores
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+                        <li>Creación de cobros.</li>
+                        <li>Generación de códigos.</li>
+                        <li>Validación de pagos.</li>
+                        <li>Consulta de cobros.</li>
+                        <li>Generación de reportes.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>

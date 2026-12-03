@@ -1,8 +1,164 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container">
+
+    <div class="p-5 mb-5 bg-primary text-white rounded-4 text-center">
+
+        <h1 class="display-4 fw-bold">
+            Sistema de Pago Digital
+        </h1>
+
+        <p class="lead mt-3">
+            Plataforma de pagos con código de verificación de 6 dígitos.
+        </p>
+
+        <p>
+            Recargá saldo ficticio, realizá pagos seguros y gestioná tus
+            transacciones de manera rápida y sencilla.
+        </p>
+
+        <div class="mt-4">
+
+            <a asp-area="Identity"
+               asp-page="/Account/Login"
+               class="btn btn-light btn-lg me-2">
+                Iniciar Sesión
+            </a>
+
+            <a asp-area="Identity"
+               asp-page="/Account/Register"
+               class="btn btn-outline-light btn-lg">
+                Registrarse
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-warning text-center">
+
+        <strong>Proyecto 2 - Programación III</strong>
+
+        <br />
+    </div>
+
+    <div class="row mt-5">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>💳</h3>
+
+                    <h5>Recargas Simuladas</h5>
+
+                    <p>
+                        Agregá saldo a tu cuenta de forma segura para realizar
+                        pruebas dentro de la plataforma.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>🔐</h3>
+
+                    <h5>Código Seguro</h5>
+
+                    <p>
+                        Los pagos se realizan utilizando códigos únicos de
+                        seis dígitos generados por conductores.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>📊</h3>
+
+                    <h5>Control Total</h5>
+
+                    <p>
+                        Consultá movimientos, pagos realizados, cobros y
+                        reportes en tiempo real.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+
+            <div class="card border-success">
+
+                <div class="card-header bg-success text-white">
+                    Cliente
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+                        <li>Recargar saldo</li>
+                        <li>Ver movimientos</li>
+                        <li>Pagar con código</li>
+                        <li>Consultar historial</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card border-primary">
+
+                <div class="card-header bg-primary text-white">
+                    Conductor
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+                        <li>Crear cobros</li>
+                        <li>Generar códigos</li>
+                        <li>Validar pagos</li>
+                        <li>Generar reportes</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
