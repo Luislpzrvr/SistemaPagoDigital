@@ -2,6 +2,10 @@ namespace SistemaPagoDigital.ViewModels
 {
     public class ReporteViewModel
     {
+        public DateTime? FechaInicio { get; set; }
+
+        public DateTime? FechaFin { get; set; }
+
         public int Pendientes { get; set; }
 
         public int Pagados { get; set; }

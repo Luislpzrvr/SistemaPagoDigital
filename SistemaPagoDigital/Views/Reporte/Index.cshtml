@@ -5,6 +5,46 @@
 }
 
 <h2>Reportes del Conductor</h2>
+<form method="get" class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <label>Fecha Inicio</label>
+        <input type="date"
+               name="fechaInicio"
+               value="@Model.FechaInicio?.ToString("yyyy-MM-dd")"
+               class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label>Fecha Fin</label>
+        <input type="date"
+               name="fechaFin"
+               value="@Model.FechaFin?.ToString("yyyy-MM-dd")"
+               class="form-control" />
+    </div>
+
+    <div class="col-md-6 align-self-end">
+
+        <button type="submit"
+                class="btn btn-primary">
+            Filtrar
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Limpiar
+        </a>
+
+        <a asp-action="ExportarCsv"
+           asp-route-fechaInicio="@Model.FechaInicio?.ToString("yyyy-MM-dd")"
+           asp-route-fechaFin="@Model.FechaFin?.ToString("yyyy-MM-dd")"
+           class="btn btn-success">
+            Exportar CSV
+        </a>
+
+    </div>
+
+</form>
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 mb-4">
 
