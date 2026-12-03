@@ -9,57 +9,36 @@
 <div class="row mb-4">
 
     <div class="col-md-4">
-
         <div class="card text-white bg-success">
-
             <div class="card-body">
-
                 <h5>Saldo Actual</h5>
-
                 <h2>
                     ₡ @Model.SaldoActual.ToString("N2")
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
     <div class="col-md-4">
-
         <div class="card bg-info text-white">
-
             <div class="card-body">
-
                 <h5>Total Recargado</h5>
-
                 <h2>
                     ₡ @Model.TotalRecargas.ToString("N2")
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
     <div class="col-md-4">
-
         <div class="card bg-primary text-white">
-
             <div class="card-body">
-
                 <h5>Total Pagado</h5>
-
                 <h2>
                     ₡ @Model.TotalPagos.ToString("N2")
                 </h2>
-
             </div>
-
         </div>
-
     </div>
 
 </div>
@@ -95,13 +74,11 @@
         <table class="table table-striped">
 
             <thead>
-
                 <tr>
                     <th>Fecha</th>
                     <th>Tipo</th>
                     <th>Monto</th>
                 </tr>
-
             </thead>
 
             <tbody>
@@ -109,20 +86,9 @@
                 @foreach (var movimiento in Model.Movimientos)
                 {
                     <tr>
-
-                        <td>
-                            @movimiento.Fecha
-                            .ToString("dd/MM/yyyy HH:mm")
-                        </td>
-
-                        <td>
-                            @movimiento.Tipo
-                        </td>
-
-                        <td>
-                            ₡ @movimiento.Monto.ToString("N2")
-                        </td>
-
+                        <td>@movimiento.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@movimiento.Tipo</td>
+                        <td>₡ @movimiento.Monto.ToString("N2")</td>
                     </tr>
                 }
 
@@ -139,13 +105,11 @@
         <table class="table table-striped">
 
             <thead>
-
                 <tr>
                     <th>Fecha</th>
                     <th>Monto</th>
                     <th>Descripción</th>
                 </tr>
-
             </thead>
 
             <tbody>
@@ -153,20 +117,9 @@
                 @foreach (var pago in Model.Pagos)
                 {
                     <tr>
-
-                        <td>
-                            @pago.Fecha
-                            .ToString("dd/MM/yyyy HH:mm")
-                        </td>
-
-                        <td>
-                            ₡ @pago.Monto.ToString("N2")
-                        </td>
-
-                        <td>
-                            @pago.Descripcion
-                        </td>
-
+                        <td>@pago.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>₡ @pago.Monto.ToString("N2")</td>
+                        <td>@pago.Descripcion</td>
                     </tr>
                 }
 
