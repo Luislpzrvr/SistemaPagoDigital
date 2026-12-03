@@ -1,0 +1,37 @@
+﻿@model SistemaPagoDigital.ViewModels.RevisionPagoViewModel
+
+@{
+    ViewData["Title"] = "Confirmar pago";
+}
+
+<h2>Revisar y confirmar pago</h2>
+
+<p>Revisá los datos antes de confirmar el pago con tu saldo ficticio.</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Conductor</dt>
+    <dd class="col-sm-9">@Model.NombreConductor</dd>
+
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@Model.Descripcion</dd>
+
+    <dt class="col-sm-3">Monto a pagar</dt>
+    <dd class="col-sm-9">₡@Model.Monto.ToString("N2")</dd>
+</dl>
+
+<form asp-controller="Pago"
+      asp-action="Confirmar"
+      method="post">
+
+    <input asp-for="Confirmacion" type="hidden" />
+
+    <button type="submit" class="btn btn-success">
+        Confirmar pago de ₡@Model.Monto.ToString("N2")
+    </button>
+
+    <a asp-controller="Pago"
+       asp-action="Pagar"
+       class="btn btn-outline-secondary">
+        Volver sin pagar
+    </a>
+</form>

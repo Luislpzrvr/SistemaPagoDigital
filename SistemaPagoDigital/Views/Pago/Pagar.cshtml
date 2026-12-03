@@ -1,36 +1,56 @@
 ﻿@{
-    ViewData["Title"] = "Realizar Pago";
+    ViewData["Title"] = "Consultar código de pago";
 }
 
-<h2>Realizar Pago</h2>
+<h2>Consultar código de pago</h2>
 
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Error"]
-    </div>
-}
+<p>
+    Ingresá el código de seis dígitos que te entregó el conductor.
+</p>
 
-<form asp-action="Pagar"
+<form asp-controller="Pago"
+      asp-action="Consultar"
       method="post">
 
-    <div class="mb-3">
+    <div asp-validation-summary="All"
+         class="text-danger"
+         role="alert">
+    </div>
 
-        <label class="form-label">
-            Código de Verificación
+    @if (ViewData["MostrarRecarga"] is true)
+    {
+        <p>
+            <a asp-controller="Recarga"
+               asp-action="Crear"
+               class="btn btn-outline-success">
+                Ir a recargar
+            </a>
+        </p>
+    }
+
+    <div class="mb-3">
+        <label for="codigoVerificacion" class="form-label">
+            Código de verificación
         </label>
 
-        <input type="text"
+        <input id="codigoVerificacion"
                name="codigoVerificacion"
+               type="text"
+               inputmode="numeric"
+               pattern="[0-9]{6}"
+               minlength="6"
                maxlength="6"
                class="form-control"
                required />
-
     </div>
 
-    <button type="submit"
-            class="btn btn-success">
-        Pagar
+    <button type="submit" class="btn btn-primary">
+        Consultar cobro
     </button>
 
+    <a asp-controller="Pago"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        Volver a mis pagos
+    </a>
 </form>
