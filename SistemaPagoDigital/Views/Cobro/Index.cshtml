@@ -1,137 +1,86 @@
-﻿@model IEnumerable<SistemaPagoDigital.Models.Cobro>
-
+@model IEnumerable<SistemaPagoDigital.Models.Cobro>
 @{
-    ViewData["Title"] = "Cobros";
+    ViewData["Title"] = "Mis cobros";
 }
 
-<h2>Mis Cobros</h2>
+<h2>Mis cobros</h2>
 
-@if (TempData["Success"] != null)
+@if (TempData["Success"] is string mensaje)
 {
-    <div class="alert alert-success">
-        @TempData["Success"]
-    </div>
+    <div class="alert alert-success" role="status">@mensaje</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-warning" role="alert">@error</div>
 }
 
 <p>
-    <a asp-action="Crear"
-       class="btn btn-success">
-        Nuevo Cobro
-    </a>
+    <a asp-action="Crear" class="btn btn-success">Nuevo cobro</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Actualizar estados</a>
 </p>
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">
-        No existen cobros registrados.
-    </div>
+    <p>Todavía no tenés cobros registrados.</p>
 }
 else
 {
-    <table class="table table-bordered table-striped">
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Descripción</th>
+                    <th>Monto</th>
+                    <th>Código</th>
+                    <th>Creación</th>
+                    <th>Vencimiento</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var cobro in Model)
+            {
+                var color = cobro.Estado switch
+                {
+                    "Pendiente" => "bg-warning text-dark",
+                    "Pagado" => "bg-primary",
+                    "Validado" => "bg-success",
+                    "Expirado" => "bg-danger",
+                    _ => "bg-secondary"
+                };
 
-        <thead class="table-dark">
-
-            <tr>
-                <th>ID</th>
-                <th>Monto</th>
-                <th>Descripción</th>
-                <th>Código</th>
-                <th>Estado</th>
-                <th>Fecha</th>
-                <th>Acciones</th>
-            </tr>
-
-        </thead>
-
-        <tbody>
-
-        @foreach (var cobro in Model)
-        {
-            <tr>
-
-                <td>
-                    @cobro.Id
-                </td>
-
-                <td>
-                    ₡ @cobro.Monto.ToString("N2")
-                </td>
-
-                <td>
-                    @cobro.Descripcion
-                </td>
-
-                <td>
-                    <strong>
-                        @cobro.CodigoVerificacion
-                    </strong>
-                </td>
-
-                <td>
-
-                    @if (cobro.Estado == "Pendiente")
-                    {
-                        <span class="badge bg-warning text-dark">
-                            Pendiente
-                        </span>
-                    }
-                    else if (cobro.Estado == "Pagado")
-                    {
-                        <span class="badge bg-primary">
-                            Pagado
-                        </span>
-                    }
-                    else if (cobro.Estado == "Validado")
-                    {
-                        <span class="badge bg-success">
-                            Validado
-                        </span>
-                    }
-                    else if (cobro.Estado == "Expirado")
-                    {
-                        <span class="badge bg-danger">
-                            Expirado
-                        </span>
-                    }
-
-                </td>
-
-                <td>
-                    @cobro.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
-                </td>
-
-                <td>
-
-                    @if (cobro.Estado == "Pagado")
-                    {
-                        <form asp-action="Validar"
-                              method="post">
-
-                            @Html.AntiForgeryToken()
-
-                            <input type="hidden"
-                                   name="id"
-                                   value="@cobro.Id" />
-
-                            <button type="submit"
-                                    class="btn btn-success btn-sm">
-                                Validar
-                            </button>
-
-                        </form>
-                    }
-                    else
-                    {
-                        <span>-</span>
-                    }
-
-                </td>
-
-            </tr>
-        }
-
-        </tbody>
-
-    </table>
+                <tr>
+                    <td>@cobro.Id</td>
+                    <td>@cobro.Descripcion</td>
+                    <td>₡@cobro.Monto.ToString("N2")</td>
+                    <td><strong>@cobro.CodigoVerificacion</strong></td>
+                    <td>@cobro.FechaCreacion.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                    <td>@cobro.FechaExpiracion.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                    <td><span class="badge @color">@cobro.Estado</span></td>
+                    <td>
+                        @if (cobro.Estado == "Pendiente")
+                        {
+                            <form asp-action="Cancelar" method="post"
+                                  onsubmit="return confirm('¿Querés cancelar este cobro? El cliente perderá la opción de pagarlo.');">
+                                <input type="hidden" name="id" value="@cobro.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    Cancelar
+                                </button>
+                            </form>
+                        }
+                        else if (cobro.Estado == "Pagado")
+                        {
+                            <form asp-action="Validar" method="post">
+                                <input type="hidden" name="id" value="@cobro.Id" />
+                                <button type="submit" class="btn btn-sm btn-success">Validar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
 }

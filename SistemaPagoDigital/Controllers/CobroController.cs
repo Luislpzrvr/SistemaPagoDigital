@@ -1,150 +1,168 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using System.Data.Common;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SistemaPagoDigital.Data;
 using SistemaPagoDigital.Models;
+using SistemaPagoDigital.Services;
+using SistemaPagoDigital.ViewModels;
 
-namespace SistemaPagoDigital.Controllers
+namespace SistemaPagoDigital.Controllers;
+
+[Authorize(Roles = Roles.Conductor)]
+[AutoValidateAntiforgeryToken]
+public class CobroController : Controller
 {
-    [Authorize(Roles = Roles.Conductor)]
-    public class CobroController : Controller
+    private readonly AppDbContext _context;
+    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly ServicioCobros _servicio;
+    private readonly ILogger<CobroController> _logger;
+
+    public CobroController(
+        AppDbContext context,
+        UserManager<ApplicationUser> userManager,
+        ServicioCobros servicio,
+        ILogger<CobroController> logger)
     {
-        private readonly AppDbContext _context;
-        private readonly UserManager<ApplicationUser> _userManager;
+        _context = context;
+        _userManager = userManager;
+        _servicio = servicio;
+        _logger = logger;
+    }
 
-        public CobroController(
-            AppDbContext context,
-            UserManager<ApplicationUser> userManager)
+    [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+        var conductorId = _userManager.GetUserId(User);
+        if (conductorId == null)
         {
-            _context = context;
-            _userManager = userManager;
+            return Challenge();
         }
 
-        public async Task<IActionResult> Index()
+        await _servicio.ExpirarAsync(conductorId, HttpContext.RequestAborted);
+
+        var cobros = await _context.Cobros
+            .AsNoTracking()
+            .Where(c => c.ConductorId == conductorId)
+            .OrderByDescending(c => c.FechaCreacion)
+            .ThenByDescending(c => c.Id)
+            .ToListAsync();
+
+        return View(cobros);
+    }
+
+    [HttpGet]
+    public IActionResult Crear()
+    {
+        return View(new CrearCobroViewModel());
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Crear(CrearCobroViewModel modelo)
+    {
+        var conductorId = _userManager.GetUserId(User);
+        if (conductorId == null)
         {
-            var usuario =
-                await _userManager.GetUserAsync(User);
-
-            if (usuario == null)
-            {
-                return RedirectToAction(
-                    "Login",
-                    "Account");
-            }
-
-            var cobros = await _context.Cobros
-                .Where(c => c.ConductorId == usuario.Id)
-                .OrderByDescending(c => c.FechaCreacion)
-                .ToListAsync();
-
-            return View(cobros);
+            return Challenge();
         }
 
-        [HttpGet]
-        public IActionResult Crear()
+        if (modelo.Monto is decimal monto && decimal.Round(monto, 2) != monto)
         {
-            return View();
+            ModelState.AddModelError(nameof(modelo.Monto), "Usá como máximo dos decimales.");
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Crear(
-            decimal monto,
-            string descripcion)
+        if (!ModelState.IsValid || !modelo.Monto.HasValue)
         {
-            if (monto <= 0)
-            {
-                ModelState.AddModelError(
-                    "",
-                    "Monto inválido.");
-
-                return View();
-            }
-
-            var usuario =
-                await _userManager.GetUserAsync(User);
-
-            if (usuario == null)
-            {
-                return RedirectToAction(
-                    "Login",
-                    "Account");
-            }
-
-            var random = new Random();
-
-            string codigo =
-                random.Next(100000, 999999)
-                    .ToString();
-
-            var cobro = new Cobro
-            {
-                ConductorId = usuario.Id,
-                Monto = monto,
-                Descripcion = descripcion,
-                CodigoVerificacion = codigo,
-                FechaCreacion = DateTime.Now,
-                FechaExpiracion = DateTime.Now.AddMinutes(5),
-                Estado = "Pendiente"
-            };
-
-            _context.Cobros.Add(cobro);
-
-            await _context.SaveChangesAsync();
-
-            return RedirectToAction(nameof(Index));
+            return View(modelo);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Validar(int id)
+        try
         {
-            var usuario =
-                await _userManager.GetUserAsync(User);
+            var creado = await _servicio.CrearAsync(
+                conductorId, modelo.Monto.Value, modelo.Descripcion.Trim());
 
-            if (usuario == null)
+            if (creado)
             {
-                return RedirectToAction(
-                    "Login",
-                    "Account");
+                TempData["Success"] = "Cobro creado. Compartí el código con el cliente.";
+                return RedirectToAction(nameof(Index));
             }
 
-            var cobro = await _context.Cobros
-                .FirstOrDefaultAsync(
-                    c => c.Id == id &&
-                         c.ConductorId == usuario.Id);
+            ModelState.AddModelError("", "No se encontró un código libre. Intentá nuevamente.");
+        }
+        catch (Exception error) when (error is DbException || error is DbUpdateException)
+        {
+            _logger.LogError(error, "Error al guardar el cobro.");
+            ModelState.AddModelError("", "Revisá Mis cobros antes de volver a intentarlo.");
+        }
 
-            if (cobro == null)
+        return View(modelo);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Cancelar(int id)
+    {
+        var conductorId = _userManager.GetUserId(User);
+        if (conductorId == null)
+        {
+            return Challenge();
+        }
+
+        try
+        {
+            if (await _servicio.CancelarAsync(id, conductorId))
             {
-                return NotFound();
+                TempData["Success"] = "Cobro cancelado.";
             }
-
-            if (cobro.Estado != "Pagado")
+            else
             {
-                return RedirectToAction(
-                    nameof(Index));
+                TempData["Error"] = "Solo podés cancelar un cobro propio, pendiente y vigente.";
             }
+        }
+        catch (DbException error)
+        {
+            _logger.LogError(error, "Error al cancelar el cobro {CobroId}.", id);
+            TempData["Error"] = "Revisá el estado del cobro antes de volver a intentarlo.";
+        }
 
-            cobro.Estado = "Validado";
+        return RedirectToAction(nameof(Index));
+    }
 
+    [HttpPost]
+    public async Task<IActionResult> Validar(int id)
+    {
+        var conductorId = _userManager.GetUserId(User);
+        if (conductorId == null)
+        {
+            return Challenge();
+        }
+
+        try
+        {
             var pago = await _context.Pagos
-                .FirstOrDefaultAsync(
-                    p => p.CobroId == cobro.Id);
+                .Include(p => p.Cobro)
+                .FirstOrDefaultAsync(p => p.CobroId == id
+                    && p.Cobro.ConductorId == conductorId
+                    && p.Cobro.Estado == "Pagado");
 
-            if (pago != null)
+            if (pago == null)
             {
-                pago.ValidadoPorConductor = true;
-                pago.FechaValidacion = DateTime.Now;
+                TempData["Error"] = "Solo podés validar un cobro propio que figure como pagado.";
+                return RedirectToAction(nameof(Index));
             }
 
+            pago.Cobro.Estado = "Validado";
+            pago.ValidadoPorConductor = true;
+            pago.FechaValidacion = DateTime.Now;
             await _context.SaveChangesAsync();
-
-            TempData["Success"] =
-                "Pago validado correctamente.";
-
-            return RedirectToAction(
-                nameof(Index));
+            TempData["Success"] = "Pago validado correctamente.";
         }
+        catch (Exception error) when (error is DbException || error is DbUpdateException)
+        {
+            _logger.LogError(error, "Error al validar el cobro {CobroId}.", id);
+            TempData["Error"] = "Revisá el estado del pago antes de volver a intentarlo.";
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 }

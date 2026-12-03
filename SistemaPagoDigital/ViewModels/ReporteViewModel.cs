@@ -1,4 +1,4 @@
-﻿namespace SistemaPagoDigital.ViewModels
+namespace SistemaPagoDigital.ViewModels
 {
     public class ReporteViewModel
     {
@@ -9,6 +9,8 @@
         public int Validados { get; set; }
 
         public int Expirados { get; set; }
+
+        public int Cancelados { get; set; }
 
         public decimal IngresosHoy { get; set; }
 

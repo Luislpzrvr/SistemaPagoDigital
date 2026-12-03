@@ -1,10 +1,11 @@
-﻿using System.Data.Common;
+using System.Data.Common;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using SistemaPagoDigital.Data;
 using SistemaPagoDigital.Models;
@@ -68,6 +69,7 @@ namespace SistemaPagoDigital.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [EnableRateLimiting("ConsultaCobros")]
         public async Task<IActionResult> Consultar(string? codigoVerificacion)
         {
             var clienteId = _userManager.GetUserId(User);

@@ -1,4 +1,4 @@
-﻿@model SistemaPagoDigital.ViewModels.ReporteViewModel
+@model SistemaPagoDigital.ViewModels.ReporteViewModel
 
 @{
     ViewData["Title"] = "Reportes";
@@ -6,9 +6,9 @@
 
 <h2>Reportes del Conductor</h2>
 
-<div class="row mb-4">
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 mb-4">
 
-    <div class="col-md-3">
+    <div class="col">
         <div class="card bg-warning">
             <div class="card-body">
                 <h5>Pendientes</h5>
@@ -17,7 +17,7 @@
         </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col">
         <div class="card bg-primary text-white">
             <div class="card-body">
                 <h5>Pagados</h5>
@@ -26,7 +26,7 @@
         </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col">
         <div class="card bg-success text-white">
             <div class="card-body">
                 <h5>Validados</h5>
@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col">
         <div class="card bg-danger text-white">
             <div class="card-body">
                 <h5>Expirados</h5>
@@ -44,6 +44,14 @@
         </div>
     </div>
 
+    <div class="col">
+        <div class="card bg-secondary text-white">
+            <div class="card-body">
+                <h5>Cancelados</h5>
+                <h2>@Model.Cancelados</h2>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="row mb-4">

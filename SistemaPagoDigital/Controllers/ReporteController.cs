@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SistemaPagoDigital.Data;
 using SistemaPagoDigital.Models;
+using SistemaPagoDigital.Services;
 using SistemaPagoDigital.ViewModels;
 
 namespace SistemaPagoDigital.Controllers
@@ -24,7 +25,7 @@ namespace SistemaPagoDigital.Controllers
             _userManager = userManager;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index([FromServices] ServicioCobros servicio)
         {
             var conductor =
                 await _userManager.GetUserAsync(User);
@@ -35,6 +36,8 @@ namespace SistemaPagoDigital.Controllers
                     "Login",
                     "Account");
             }
+
+            await servicio.ExpirarAsync(conductor.Id, HttpContext.RequestAborted);
 
             var cobros = await _context.Cobros
                 .Where(c =>
@@ -86,6 +89,8 @@ namespace SistemaPagoDigital.Controllers
                         cobros.Count(
                             c => c.Estado ==
                                  "Expirado"),
+
+                    Cancelados = cobros.Count(c => c.Estado == "Cancelado"),
 
                     IngresosHoy =
                         pagos

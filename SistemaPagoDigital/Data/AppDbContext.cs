@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using SistemaPagoDigital.Models;
 
@@ -88,6 +88,13 @@ namespace SistemaPagoDigital.Data
             builder.Entity<Cobro>()
                 .Property(c => c.Monto)
                 .HasPrecision(18, 2);
+
+            // Un código puede volver a usarse cuando el cobro anterior deja de estar pendiente.
+            builder.Entity<Cobro>()
+                .HasIndex(c => c.CodigoVerificacion)
+                .HasDatabaseName("UX_Cobros_CodigoPendiente")
+                .IsUnique()
+                .HasFilter("[Estado] = 'Pendiente'");
 
             // =====================================
             // PAGO

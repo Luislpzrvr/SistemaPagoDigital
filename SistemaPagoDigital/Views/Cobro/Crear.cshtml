@@ -1,42 +1,27 @@
-﻿@{
-    ViewData["Title"] = "Nuevo Cobro";
+@model SistemaPagoDigital.ViewModels.CrearCobroViewModel
+@{
+    ViewData["Title"] = "Nuevo cobro";
 }
 
-<h2>Nuevo Cobro</h2>
+<h2>Nuevo cobro</h2>
+<p>El cliente tendrá cinco minutos para pagar con su saldo ficticio.</p>
 
 <form asp-action="Crear" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
     <div class="mb-3">
-
-        <label class="form-label">
-            Monto
-        </label>
-
-        <input type="number"
-               step="0.01"
-               min="1"
-               name="monto"
-               class="form-control"
-               required />
-
+        <label asp-for="Monto" class="form-label">Monto en colones</label>
+        <input asp-for="Monto" type="number" min="1" max="500000"
+               step="0.01" class="form-control" required />
+        <span asp-validation-for="Monto" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-
-        <label class="form-label">
-            Descripción
-        </label>
-
-        <input type="text"
-               name="descripcion"
-               class="form-control"
-               required />
-
+        <label asp-for="Descripcion" class="form-label"></label>
+        <input asp-for="Descripcion" maxlength="300" class="form-control" required />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
     </div>
 
-    <button type="submit"
-            class="btn btn-success">
-        Crear Cobro
-    </button>
-
+    <button type="submit" class="btn btn-success">Crear cobro</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
 </form>

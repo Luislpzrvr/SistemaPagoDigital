@@ -251,9 +251,13 @@ namespace SistemaPagoDigital.Migrations
                         .HasColumnType("nvarchar(300)");
 
                     b.Property<string>("Estado")
+                        .IsConcurrencyToken()
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime?>("FechaCancelacion")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("FechaCreacion")
                         .HasColumnType("datetime2");
@@ -266,6 +270,11 @@ namespace SistemaPagoDigital.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CodigoVerificacion")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Cobros_CodigoPendiente")
+                        .HasFilter("[Estado] = 'Pendiente'");
 
                     b.HasIndex("ConductorId");
 
@@ -284,6 +293,7 @@ namespace SistemaPagoDigital.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Saldo")
+                        .IsConcurrencyToken()
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 

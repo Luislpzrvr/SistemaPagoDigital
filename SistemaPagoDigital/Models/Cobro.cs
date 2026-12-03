@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace SistemaPagoDigital.Models
 {
@@ -31,6 +31,9 @@ namespace SistemaPagoDigital.Models
 
         public DateTime FechaExpiracion { get; set; }
 
+        public DateTime? FechaCancelacion { get; set; }
+
+        [ConcurrencyCheck]
         [StringLength(20)]
         public string Estado { get; set; }
             = "Pendiente";
