@@ -23,6 +23,10 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
 
 // MVC
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<ServicioPagos>();
+builder.Services.AddScoped<ServicioRecargas>();
+builder.Services.AddScoped<ServicioReportes>();
+builder.Services.AddScoped<ServicioCobros>();
 builder.Services.AddScoped<ServicioCobros>();
 builder.Services.AddHostedService<VencimientoCobros>();
 
