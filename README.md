@@ -1,133 +1,95 @@
 # Sistema Web de Pago Digital con Código de Verificación
 
-## Descripción
+Aplicación web académica para simular pagos entre un **Cliente** y un **Conductor**. El conductor genera un código de seis dígitos para un cobro y el cliente lo usa para revisar los datos y pagar con su saldo ficticio.
 
-Aplicación web desarrollada en ASP.NET Core MVC para la gestión de pagos digitales mediante códigos de verificación.
+> El sistema opera con colones ficticios. Utiliza datos de prueba y evita ingresar información bancaria o de tarjetas.
 
-El sistema permite:
+## Funciones por rol
 
-- Registro e inicio de sesión.
-- Gestión de cuentas.
-- Recargas de saldo.
-- Generación de cobros.
-- Pagos mediante código.
-- Historial de movimientos.
-- Dashboard.
-- Reportes.
+| Cliente | Conductor |
+| --- | --- |
+| Consulta su saldo y recarga entre ₡1 y ₡500 000 por operación, con hasta dos decimales. | Crea cobros con monto y descripción. El código es de un solo uso y vence a los cinco minutos. |
+| Consulta el código, revisa el conductor, la descripción y el monto, y confirma el pago. | Cancela cobros pendientes y vigentes, y valida la recepción de cobros pagados. |
+| Revisa sus recargas, pagos y movimientos. | Consulta el panel, filtra reportes por fecha y exporta el detalle de pagos en CSV. |
 
----
+## Tecnologías y requisitos
 
-## Tecnologías Utilizadas
+- **SDK de .NET 10** para compilar y ejecutar el proyecto.
+- **SQL Server**. Para desarrollo local en Windows puedes usar [SQL Server Express LocalDB](https://learn.microsoft.com/es-es/sql/database-engine/configure-windows/sql-server-express-localdb).
+- **Git** para clonar el repositorio.
+- **ASP.NET Core MVC**, vistas Razor y Bootstrap para la interfaz, **ASP.NET Core Identity** para las cuentas y los roles, y **Entity Framework Core 10** para el acceso a la base de datos.
 
-- ASP.NET Core MVC
-- Entity Framework Core
-- SQL Server
-- ASP.NET Core Identity
-- Bootstrap 5
-- C#
+## Instalación y ejecución en Windows
 
----
+### 1. Clonar el repositorio y restaurar los paquetes
 
-## Requisitos
+Abre PowerShell y ejecuta estos comandos. El segundo comando te deja en la carpeta que contiene el archivo `.csproj`.
 
-- .NET 8 SDK
-- SQL Server Express o superior
-- Visual Studio 2022
-
----
-
-## Instalación
-
-### Clonar repositorio
-
-```bash
+```powershell
 git clone https://github.com/Luislpzrvr/SistemaPagoDigital.git
-```
-
-### Restaurar paquetes
-
-```bash
+Set-Location .\SistemaPagoDigital\SistemaPagoDigital
 dotnet restore
 ```
 
-### Aplicar migraciones
+### 2. Configurar la conexión
 
-```bash
+Para SQL Server Express LocalDB, define la variable de entorno en la misma ventana de PowerShell que usarás para aplicar las migraciones y ejecutar el proyecto.
+
+```powershell
+$env:ConnectionStrings__SqlServer = 'Server=(localdb)\MSSQLLocalDB;Database=SistemaPagoDigital;Integrated Security=True;TrustServerCertificate=True'
+```
+
+Si usas otra instancia de SQL Server, reemplaza el valor por la cadena de conexión de esa instancia. Guarda las credenciales en variables de entorno o en User Secrets y mantenlas fuera del repositorio.
+
+Como alternativa para conservar la configuración local entre sesiones, abre otra ventana de PowerShell en la carpeta del proyecto y ejecuta los comandos de [User Secrets](https://learn.microsoft.com/es-es/aspnet/core/security/app-secrets?view=aspnetcore-10.0). Usa esa misma ventana para el paso siguiente.
+
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = 'Development'
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:SqlServer" "Server=(localdb)\MSSQLLocalDB;Database=SistemaPagoDigital;Integrated Security=True;TrustServerCertificate=True"
+```
+
+### 3. Aplicar las migraciones
+
+Si todavía no tienes `dotnet-ef`, instala la versión que corresponde a Entity Framework Core del proyecto. Si ya lo tienes, puedes consultar la versión con `dotnet ef --version`. [Documentación de la CLI de EF Core](https://learn.microsoft.com/es-es/ef/core/cli/dotnet)
+
+```powershell
+dotnet tool install --global dotnet-ef --version 10.0.0
+```
+
+Crea o actualiza la base de datos mediante las migraciones incluidas en el repositorio.
+
+```powershell
 dotnet ef database update
 ```
 
-### Ejecutar aplicación
+### 4. Iniciar la aplicación
 
-```bash
-dotnet run
+```powershell
+dotnet run --launch-profile http
 ```
 
----
+Abre [SistemaPagoDigital en localhost](http://localhost:5065) cuando el servidor indique que está escuchando.
 
-## Configuración
+## Cuentas de prueba
 
-Editar el archivo:
+En la página de inicio, pulsa **Registrarse** y crea una cuenta para cada rol. Los roles ya estarán disponibles al iniciar la aplicación. Puedes usar los siguientes datos ficticios y elegir una contraseña que cumpla las validaciones del formulario.
 
-```json
-appsettings.json
-```
+| Nombre | Correo de ejemplo | Rol |
+| --- | --- | --- |
+| Cliente de Prueba | cliente@example.test | Cliente |
+| Conductor de Prueba | conductor@example.test | Conductor |
 
-Configurar:
+## Demostración rápida
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "TU_CONEXION_SQL_SERVER"
-  }
-}
-```
+1. Como **Cliente**, abre **Recargas → Nueva Recarga** y recarga ₡10 000.
+2. Como **Conductor**, abre **Cobros → Nuevo cobro**, crea un cobro de ₡3 500 y copia el código que aparece en **Mis cobros**.
+3. Como **Cliente**, abre **Pagos → Realizar Pago**, consulta el código y confirma el pago. Verifica que **Mi Cuenta** muestre ₡6 500.
+4. Como **Conductor**, vuelve a **Cobros**, pulsa **Actualizar estados** y selecciona **Validar** en el cobro **Pagado**.
+5. Abre **Reportes**, comprueba el pago validado y pulsa **Exportar CSV**.
 
----
+Puedes usar una ventana privada para mantener abierta la sesión de un rol mientras pruebas el otro. Para instrucciones con capturas, consulta el manual de usuario en Word que acompaña al proyecto.
 
-## Usuarios de Prueba
+## Autor
 
-### Cliente
-
-```text
-cliente@test.com
-123456
-```
-
-### Conductor
-
-```text
-conductor@test.com
-123456
-```
-
----
-
-## Funcionalidades
-
-### Cliente
-
-- Consulta saldo.
-- Recarga saldo.
-- Paga mediante código.
-- Consulta movimientos.
-- Dashboard.
-
-### Conductor
-
-- Genera cobros.
-- Administra códigos.
-- Valida pagos.
-- Consulta reportes.
-
----
-
-## Integrantes
-
-- Luis Guillermo López Rovira
-
-
----
-
-## Licencia
-
-Proyecto académico desarrollado para fines educativos.
+**Luis Guillermo López Rovira** · ISB-16 Programación III · Universidad Internacional San Isidro Labrador
